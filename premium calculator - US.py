@@ -57,8 +57,7 @@ def price_coverage(coverage, base_amount, territory, age_band, married,
     if rules["coverage_limit"]:
         price *= FACTORS["coverage_limit"][coverage_limit]
     if rules["deductible"]:
-        # Deductible only reduces physical damage coverage, and only up to a point --
-        # a huge deductible shouldn't make the coverage nearly free.
+     
         deductible_factor = max(0.7, 1 - (deductible / 5000))
         price *= deductible_factor
     return price
@@ -71,14 +70,14 @@ def calculate_us_premium(car, territory, age, married, record, credit,
         base_amount = car["base_rate"] * COVERAGE_BASE_SPLIT[coverage]
         price = price_coverage(coverage, base_amount, territory, age_band, married,
                                 record, credit, coverage_limit, deductible, car)
-        # Mileage and claims history raise risk across every coverage type equally.
+        
         if mileage > 15000:
             price *= 1.1
         elif mileage < 7500:
             price *= 0.95
         if claims > 0:
             price *= (1 + 0.2 * claims)
-        # Discounts apply last, after all risk-based pricing.
+     
         price *= (1 - discounts / 100)
         coverage_premiums[coverage] = round(price, 2)
     total = sum(coverage_premiums.values()) + POLICY_FEES
